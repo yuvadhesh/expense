@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Expense Tracker</title>
+ <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Simple Expense Tracker</h1>
+      <div class="muted">Add daily expense • view monthly total • bar chart</div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <form id="expense-form">
+            <div class="row">
+              <div>
+                <label>Date</label>
+                <input type="date" id="date" required />
+              </div>
+              <div>
+                <label>Amount</label>
+                <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required />
+              </div>
+            </div>
+
+            <label>Description</label>
+            <input type="text" id="desc" placeholder="e.g., lunch, bus, groceries" />
+
+            <label>Category</label>
+            <select id="category">
+              <option>General</option>
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Gym</option>
+              <option>Total</option>
+              <option>Hand</option>
+              <option>Gpay</option>
+            </select>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button type="submit">Add Expense</button>
+              <button type="button" id="clear-form" class="secondary">Clear</button>
+            </div>
+          </form>
+
+          <div class="list" id="expense-list" aria-live="polite"></div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="muted">Export</div>
+              <strong>CSV / Clear data</strong>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button id="export-csv" class="secondary">Export CSV</button>
+              <button id="clear-all" class="secondary">Clear All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="muted">Select month</div>
+              <strong id="month-label"></strong>
+            </div>
+            <div class="controls">
+              <button id="prev-month" class="secondary">◀</button>
+              <button id="next-month" class="secondary">▶</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="pill card" style="background:linear-gradient(90deg,#f8fafc,#ffffff)">
+              <div class="muted">Monthly total</div>
+              <div id="monthly-total"><strong>₹0.00</strong></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <canvas id="chart" width="360" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div class="muted">Tips</div>
+          <div style="margin-top:6px">Add an expense and switch months with the arrows to see totals and the bar chart.</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="muted">Data saved locally in your browser (localStorage).</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
